@@ -196,8 +196,8 @@ const card=it=>`<article class="card${it.main?" main":""}" data-tags="${it.tags.
  <h3>${esc(it.name)}</h3><p class="en">${esc(it.en)}</p>
  ${it.chair?`<div class="meta"><span>رئيس الجلسة: ${esc(it.chair)}</span></div>`:""}
  <div class="for"><b>يناسب:</b> ${it.forTxt?esc(it.forTxt):`<span class="pills">${it.tags.map(t=>`<span class="pill">${F[t]}</span>`).join("")}</span>`}</div>
- ${it.prog?`<details open><summary>فقرات الافتتاح</summary><ol class="prog">${it.prog.map(p=>`<li><span class="t">${p[0]}</span><span class="p">${esc(p[1])}</span></li>`).join("")}</ol></details>`:""}
- ${it.papers?`<details open><summary>المحاضرات (الأبحاث) ومواعيدها</summary><ol>${it.papers.map(p=>`<li><span class="t">${p[0]}<em class="h">قاعة ${it.hall}</em></span><span class="p">${esc(p[1])}<i>${esc(p[2])}</i></span></li>`).join("")}</ol></details>`:""}
+ ${it.prog?`<details><summary>فقرات الافتتاح</summary><ol class="prog">${it.prog.map(p=>`<li><span class="t">${p[0]}</span><span class="p">${esc(p[1])}</span></li>`).join("")}</ol></details>`:""}
+ ${it.papers?`<details><summary>المحاضرات (الأبحاث) ومواعيدها</summary><ol>${it.papers.map(p=>`<li><span class="t">${p[0]}<em class="h">قاعة ${it.hall}</em></span><span class="p">${esc(p[1])}<i>${esc(p[2])}</i></span></li>`).join("")}</ol></details>`:""}
 </article>`;
 document.getElementById("days").innerHTML=days.map((d,i)=>`<section class="day${i?" off":""}" id="${i?"wed":"tue"}"><div class="dayhead"><h2>${d.d}</h2><span>${d.date} · ${d.slots.reduce((a,s)=>a+(s.items||[]).reduce((b,it)=>b+(it.papers?it.papers.length:0),0),0)} محاضرة بحثية</span></div>${d.slots.map(s=>s.brk?`<div class="brk">☕ ${esc(s.brk)}</div>`:`<div class="slot"><div class="time">${s.t}<small>${s.lbl}</small></div><div class="grid">${s.items.map(card).join("")}</div></div>`).join("")}</section>`).join("");
 const tabs=document.getElementById("tabs");

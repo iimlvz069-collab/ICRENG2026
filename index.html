@@ -228,6 +228,7 @@ const summary=`📢 دعوة عامة: المؤتمر الدولي التاسع 
 const btn=document.getElementById("copy");
 btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);btn.textContent="تم النسخ ✓"}catch(e){btn.textContent="ما زبط النسخ – انسخ يدوياً"}setTimeout(()=>btn.textContent="نسخ الملخص",2500)});
 }
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("./sw.js").catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>

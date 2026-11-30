@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>برنامج مؤتمر ICRENG 2026</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d2f63">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ICRENG 26">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +111,11 @@ a{color:var(--blue)}
     <p style="margin:6px 0 0">انسخ ملخص نصي قصير للمواعيد وابعثه مع رابط الصفحة.</p>
     <p class="note">للتواصل: ICRE26@iugaza.edu.ps · الموقع: <a href="https://engconf.iugaza.edu.ps">engconf.iugaza.edu.ps</a> · المصدر: <a href="https://www.iugaza.edu.ps/e3lan/ad35085/">إعلان الجامعة</a>. ملخص غير رسمي منقول من صور البرنامج؛ "يناسب" اقتراح حسب موضوع الجلسة والحضور مفتوح للجميع. أسماء الباحثين منقولة من صور صغيرة وقد يكون فيها خطأ إملائي بسيط.</p>
   </div>
-  <button class="btn" id="copy">نسخ الملخص</button>
+  <div style="display:grid;gap:8px">
+    <button class="btn" id="copy">نسخ الملخص</button>
+    <button class="btn hide" id="install" style="background:var(--blue);color:#fff">ثبّت التطبيق على جهازك</button>
+    <p class="note hide" id="ioshint" style="max-width:24ch">على الآيفون: زر المشاركة ← "إضافة إلى الشاشة الرئيسية"</p>
+  </div>
 </div></section>
 
 <script>
@@ -229,6 +240,14 @@ const btn=document.getElementById("copy");
 btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);btn.textContent="تم النسخ ✓"}catch(e){btn.textContent="ما زبط النسخ – انسخ يدوياً"}setTimeout(()=>btn.textContent="نسخ الملخص",2500)});
 }
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("./sw.js").catch(()=>{})}catch(e){}}
+{
+const ib=document.getElementById("install"),hint=document.getElementById("ioshint");let ev=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!standalone)ib.classList.remove("hide")});
+ib.addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;ib.classList.add("hide")});
+addEventListener("appinstalled",()=>ib.classList.add("hide"));
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)hint.classList.remove("hide");
+}
 </script>
 </body>
 </html>

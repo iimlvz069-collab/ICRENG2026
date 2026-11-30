@@ -1,6 +1,6 @@
 // Keeps the ICRENG 2026 programme available offline after the first visit.
-const CACHE = 'icreng-2026-v1';
-const CORE = ['./', './index.html'];
+const CACHE = 'icreng-2026-v2';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

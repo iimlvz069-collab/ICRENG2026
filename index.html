@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج مؤتمر ICRENG 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, practical conference programme to forward on WhatsApp
+   IDEA: the printed conference programme card, two day tabs like the poster
+   PICTURE: the schedule itself — hanging times, parallel hall cards
+   COLOUR and TYPE: poster blue #1c5bb0 + sun yellow #f6b400 on white; Cairo + Plex Arabic
+   LAYOUT: compact hero with key facts, filter chips, two day timelines, closing + copy summary */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a2e);--ink:light-dark(#0b1f3a,#e8eef7);--mut:light-dark(#4d5d74,#a6b4c8);--blue:light-dark(#1c5bb0,#6fa6ef);--deep:#0d2f63;--sun:#f6b400;--card:light-dark(#f2f6fc,#12253f);--line:light-dark(#d9e3f1,#20385a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#0d2f63 0%,#1c5bb0 70%,#2a74d1 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#f6b40055,transparent 65%)}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900}
+.hero h1 b{color:var(--sun)}
+.hero p{margin:10px 0 0;max-width:62ch;color:#dbe7f8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px;position:relative;z-index:1}
+.fact{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:14px 16px}
+.fact small{display:block;color:#bcd0ee;font-size:13px}
+.fact strong{font-family:Cairo;font-size:19px}
+.tag{display:inline-block;background:var(--sun);color:#0b1f3a;font:700 14px Cairo;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar span{font-size:14px;color:var(--mut);margin-inline-end:4px}
+.chip{font:600 15px "IBM Plex Sans Arabic";min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.day{margin-bottom:44px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--sun);padding-bottom:10px;margin-bottom:22px}
+.dayhead h2{font-size:clamp(26px,4vw,38px);color:var(--blue)}
+.dayhead span{color:var(--mut)}
+.slot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.time{font:900 clamp(20px,2.4vw,26px)/1.1 Cairo;white-space:nowrap;direction:ltr;text-align:right;color:var(--ink)}
+.time small{display:block;font:500 14px "IBM Plex Sans Arabic";color:var(--mut);direction:rtl;margin-top:6px;white-space:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card.main{border-color:var(--blue)}
+.card h3{font-size:19px;margin:6px 0 4px}
+.en{direction:ltr;text-align:left;font-size:13px;color:var(--mut);margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.hall{font:700 14px Cairo;background:var(--blue);color:#fff;border-radius:8px;padding:2px 10px}
+.for{margin-top:10px;font-size:14px}
+.for b{color:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#fff4d1,#3a2f0b);color:light-dark(#6b4d00,#ffd76a)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px}
+ol{list-style:none;padding:0;margin:8px 0 0}
+ol li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+ol li:last-child{border:0}
+ol .t{direction:ltr;text-align:right;font-weight:600;white-space:nowrap}
+ol .p{direction:ltr;text-align:left}
+ol .h{display:block;font:700 12px Cairo;font-style:normal;color:var(--blue);direction:rtl}
+@media(max-width:700px){ol .h{display:inline;margin-inline-start:8px}}
+ol .p i{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.prog li{grid-template-columns:110px minmax(0,1fr)}
+.prog .p{direction:rtl;text-align:right}
+.hide,.day.off{display:none!important}
+.tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.tab{font:900 clamp(17px,2.4vw,22px) Cairo;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.2}
+.tab small{display:block;font:500 13px "IBM Plex Sans Arabic";color:var(--mut);margin-top:2px}
+.tab[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0b1f3a}.tab[aria-pressed=true] small{color:#4a3a00}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.brk{color:var(--mut);font-size:15px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.share{background:var(--card);border-top:1px solid var(--line)}
+.share .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.btn{font:700 16px Cairo;min-height:46px;padding:8px 22px;border:0;border-radius:12px;background:var(--sun);color:#0b1f3a;cursor:pointer}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+a{color:var(--blue)}
+@media(max-width:700px){.slot{grid-template-columns:minmax(0,1fr);gap:10px}.time small{display:inline;margin-inline-start:8px}.share .wrap{grid-template-columns:minmax(0,1fr)}ol li,.prog li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <span class="tag">دعوة عامة · مجاناً</span>
+  <h1>المؤتمر الدولي التاسع للهندسة المرنة <b>ICRENG 2026</b></h1>
+  <p>تنظّمه كلية الهندسة في الجامعة الإسلامية – غزة بالتعاون مع مؤسسة جلوكال شيفت – هولندا. يومان: جلسة افتتاحية ومحاضرات رئيسية، ثم 8 جلسات علمية متوازية في 3 قاعات، وجلسة ختامية.</p>
+  <div class="facts">
+    <div class="fact"><small>اليوم الأول</small><strong>الثلاثاء 8 ديسمبر 2026</strong></div>
+    <div class="fact"><small>اليوم الثاني</small><strong>الأربعاء 9 ديسمبر 2026</strong></div>
+    <div class="fact"><small>الافتتاح</small><strong>9:00 صباحاً · قاعة P201</strong></div>
+    <div class="fact"><small>المكان</small><strong>مبنى فلسطين – الجامعة الإسلامية</strong></div>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="اختيار اليوم والتخصص"><div class="wrap tabs" id="tabs"><button class="tab" data-i="0" aria-pressed="true">الثلاثاء 8/12<small>الافتتاح + الجلسات 1–3</small></button><button class="tab" data-i="1" aria-pressed="false">الأربعاء 9/12<small>الجلسات 4–8 + الختام</small></button></div><div class="wrap" id="chips" style="margin-top:8px"><span>تخصصك:</span></div></nav>
+
+<main class="band"><div class="wrap" id="days"></div></main>
+
+<section class="band share"><div class="wrap">
+  <div>
+    <h2 style="font-size:24px">بدك تبعته على واتساب؟</h2>
+    <p style="margin:6px 0 0">انسخ ملخص نصي قصير للمواعيد وابعثه مع رابط الصفحة.</p>
+    <p class="note">للتواصل: ICRE26@iugaza.edu.ps · الموقع: <a href="https://engconf.iugaza.edu.ps">engconf.iugaza.edu.ps</a> · المصدر: <a href="https://www.iugaza.edu.ps/e3lan/ad35085/">إعلان الجامعة</a>. ملخص غير رسمي منقول من صور البرنامج؛ "يناسب" اقتراح حسب موضوع الجلسة والحضور مفتوح للجميع. أسماء الباحثين منقولة من صور صغيرة وقد يكون فيها خطأ إملائي بسيط.</p>
+  </div>
+  <button class="btn" id="copy">نسخ الملخص</button>
+</div></section>
+
+<script>
+{
+const F={elec:"كهرباء وتحكم",comp:"حاسوب وبرمجيات",civil:"مدني وبنية تحتية",arch:"معماري وتخطيط",env:"بيئة ومياه",mech:"ميكانيكا وطاقة"};
+const days=[
+ {d:"الثلاثاء",date:"8 ديسمبر 2026",slots:[
+  {t:"09:00 – 11:20",lbl:"الجلسة الافتتاحية",items:[{main:1,name:"الجلسة الافتتاحية والمحاضرات الرئيسية",en:"Opening Ceremony & Keynotes",hall:"P201",tags:Object.keys(F),forTxt:"الكل — أهم فقرة لطلاب السنة الأولى: 3 محاضرات رئيسية من جامعات بوينس آيرس، سنترال فلوريدا، وبيرزيت",prog:[
+   ["09:00 – 09:30","التسجيل"],["09:30 – 09:35","تلاوة آيات من القرآن الكريم"],["09:35 – 09:40","كلمة رئيس الجامعة – أ.د. أسعد أسعد"],["09:40 – 09:45","كلمة رئيس المؤتمر – يلقيها أ.د. شفيق جندية"],["09:45 – 09:50","كلمة مؤسسة جلوكال شيفت – م. غدير شحادة"],["09:50 – 10:20","محاضرة رئيسية 1 – د. فرناندو موريو (جامعة بوينس آيرس)"],["10:20 – 10:50","محاضرة رئيسية 2 – أ.د. ديفيد محيسن (جامعة سنترال فلوريدا)"],["10:50 – 11:20","محاضرة رئيسية 3 – أ.د. أحمد أبو حنية (جامعة بيرزيت)"]]}]},
+  {brk:"11:20 – 11:30 · استراحة قصيرة، ثم تبدأ الجلسات العلمية الساعة 11:30"},
+  {t:"11:30 – 13:00",lbl:"3 جلسات متوازية",items:[
+   {n:1,name:"مقاربات دائرية ومرنة للهندسة الإنشائية والبنية التحتية المستدامة",en:"Circular and Resilient Approaches to Sustainable Structural and Infrastructure Engineering",hall:"P102",chair:"أ.د. ماهر الحلاق",tags:["civil","env","arch"],papers:[
+    ["11:30","Decentralized PV Solar Microgrid with Compressed Air Energy Storage for Industrial Applications","Ahmed Abu Hanieh, Sadiq AbdElall"],
+    ["11:45","Accelerating the Discovery of Wide-Bandgap Perovskite Solar Cells via Reverse Design and Explainable Machine Learning","Mahasen Albelbeisi"],
+    ["12:00","GIS-Based Spatial Assessment and Suitability Modeling for Primary Healthcare Center Redistribution in Post-War Gaza Governorate","Omer AlUtol, Maher El-Hallaq, Haytham Ali"],
+    ["12:15","Development of an Effective Waste Management Plan for Debris in the Gaza Strip Post-2023 War","Ahmed ElDalou, Rifat Rustom"],
+    ["12:30","Reconstruction of the Gaza Strip and the Use of Modern Technologies in Road Pavement","Shafik Jendia"],
+    ["12:45","Analyzing the Impact of Climate Change on Groundwater Availability in the Gaza Strip through Remote Sensing and GIS Integration","Mohammed Al Farra, Maher El-Hallaq"]]},
+   {n:2,name:"أنظمة التحكم وهندسة القوى",en:"Control Systems and Power Engineering",hall:"P103",chair:"أ.د. عمار أبو هدروس",tags:["elec","mech"],papers:[
+    ["11:30","Comparative Evaluation of Classical and Fuzzy Controllers for Robotic Joint Position Control","Muhammad Jabr, Basil Hamed"],
+    ["11:45","Assessment of Soiling Effects on a Standalone PV System for a Clinic in Post-War Gaza","S.M Masum"],
+    ["12:00","Intelligent Fuzzy Logic Control of Standalone PV Systems: Design, PID Comparison, and Impact of Membership Function Granularity","Nael Dokhan, Basil Hamed"],
+    ["12:15","Advanced Fuzzy Logic-Based MPPT Strategy for Standalone Photovoltaic Systems Under Dynamic Conditions","Nael Dokhan, Basil Hamed"],
+    ["12:30","Experimental Assessment of Droop-Controlled Hybrid AC/DC Microgrids with Multi-Source Integration","Huda Almughary, Massimo Cresta, Roberto Antonini, Francesca Santori, Tommaso Bragatto, Alberto Geri"],
+    ["12:45","Designing an Optimal Robust Controller for a Ball and Beam System","Malak Alashi, Moayed Almobaied, Hassan S. Al-Nahhal"]]},
+   {n:3,name:"التعافي بعد النزاعات والاستقرار البيئي",en:"Post-Conflict Recovery and Environmental Stability",hall:"P104",chair:"أ.د. عبد المجيد نصار",tags:["arch","civil","env"],papers:[
+    ["11:30","Rotating Biological Contactor Technology for Resilient Wastewater Reconstruction in Gaza","Amjad Mizyed"],
+    ["11:45","The Prospects of Using Green Technology in the Reconstruction of Destroyed Residential Units in Gaza Post-2023-2025 War","Mohammed Abu Sabha"],
+    ["12:00","Framework for Local Integrated Supply Chain for Reconstruction and Development in Gaza (LISCRD-Gaza)","Ahmed Deif"],
+    ["12:15","Revitalizing Higher Education in Gaza: Laboratory Reconstruction and the Adoption of AR/VR Technologies","Hala El-Khozondar, Jawdat Abu Taha, Rifa El-Khozondar, Yasser Nassar, Mohamed Khaleel, Monaem Elmnifi, Muetaz Mohammed"],
+    ["12:30","The Role of Community Participation in Post-War Recovery of Heritage and Historical Cities: A Case Study of Gaza's Old City 2025","Ghada AL Abed"],
+    ["12:45","From The Right to the City to The Right to Gaza: A Framework for Guiding Reconstruction in a Post-War Context","Zakaria AL Assar"]]}]}]},
+ {d:"الأربعاء",date:"9 ديسمبر 2026",slots:[
+  {t:"09:00 – 10:30",lbl:"3 جلسات متوازية",items:[
+   {n:4,name:"الأنظمة الهندسية الذكية والتحول الرقمي",en:"Smart Engineering Systems and Digital Transformation",hall:"P102",chair:"أ.د. أيمن أبو سمرة",tags:["comp"],papers:[
+    ["09:00","Chatbot4Derma: An Intelligent Chatbot for Dermatology Consultations Using Natural Language Processing","Aiman Abusamra, Abd Alaziz Alswaisi, Ahmed Shamia, Abd Alrhman Qaddora, Mohammed Nasman, Amna Awwad"],
+    ["09:15","A Synthesized Dual-Track Integration (SDTI) Framework for Bridging User Experience and Software Engineering in Agile Development","Jawdat Abu Taha, Tawfiq Barhoom, Maher Hassouna"],
+    ["09:30","PSO-Optimized PCA Variants for Enhanced Unsupervised Clustering Performance","Maram Abuharbid, Wesam Ashour"],
+    ["09:45","A Generative AI-Powered Emergency Response Framework Using Wireless Sensor Networks in the Gaza Strip","Walaa Wahba, Aiman Abusamra"],
+    ["10:00","Data-Driven Humanitarian Beneficiary Prioritization: An Adaptive Framework (AHPF)","Maram Abuharbid, Aiman Abusamra"],
+    ["10:15","Comparative Study of 2PC and 3PC in Fintech Systems","Sameh Dheir, Ashraf Maghari"]]},
+   {n:5,name:"مقاربات دائرية ومرنة للهندسة الإنشائية والبنية التحتية المستدامة",en:"Circular and Resilient Approaches to Sustainable Structural and Infrastructure Engineering",hall:"P103",chair:"أ.د. محمد عرفة",tags:["civil","arch","mech"],papers:[
+    ["09:00","SuperAdobe Dome Construction as a Framework for Dignified, Resilient Housing in Post-War Gaza","Suleiman Denton, Malek Ibrahim, Islam Denton, Suzan 'Atala, Qamar 'Atala, Hashem Ali Badr, Ahmed Abu Hassera"],
+    ["09:15","From Damaged Buildings to Material Banks: Risk-Based Framework for Safe Rubble Recovery in the Gaza Strip","Mamoun Alqedra, Mohammed Arafa"],
+    ["09:30","Design a Regenerative Organic Rankine Cycle (R-ORC)","Sajida Tamayza, Mohammad Karaeen"],
+    ["09:45","Factors Affecting the Implementation of Energy Efficient Buildings in Gaza Strip","Ghadeer El Khatib, Nabil El-Sawalhi"],
+    ["10:00","Risk Management for Reconstruction Projects in the Gaza Strip After the 2023–2025 War","Ahmed Siam, Nabil El-Sawalhi"],
+    ["10:15","Using Artificial Intelligence to Develop Early Urban Recovery Strategies after Conflicts: A Framework for Decision Support and Reconstruction of Damaged Cities","Hanadi Diba, Asil Abu Zaiter"]]},
+   {n:6,name:"التعافي بعد النزاعات + التحول الرقمي في الممارسة والتعليم الهندسي",en:"Post-Conflict Recovery and Environmental Stability · Digital Transformation in Engineering Practice and Education",hall:"P104",chair:"د. صادق عبد العال",tags:["env","mech","elec","comp"],papers:[
+    ["09:00","AI-Driven Parallel Robotic System for Debris Sorting and Hazardous Material Identification in Post-Conflict Reconstruction","Mohamed Salem, Mohamed Shehata"],
+    ["09:15","CFD-Guided Design and Validation of a Biomass Rocket Stove-Oven for Clean Cooking in Resource-Limited Regions","Mohammad Abuhaiba, Mohammad Aldasht, Ahmed Abed, Abdulrahman Abed"],
+    ["09:30","Prewar Assessment of Groundwater Quality Deterioration under Hydroclimatic and Anthropogenic Pressures Using a GIS-Based Water Quality Index in the Gaza Strip","Mohanad Alathamna, Yunes Mogheir"],
+    ["09:45","Water System Collapse and Resilience Pathways in War Regions: Insights from the FORWARD Urban Resilience Assessment","Yunes Mogheir, Abdelhaleem Khader, Rawia Awadallah, Anwar Awadallah, Olga Shevchenko"],
+    ["10:00","Remote Co-Creation as a Vehicle for Engineering Education in Resource-Constrained Contexts: A Case Study of the Nushoor Framework","Badraldeen Mustafa, Malek Ibrahim"],
+    ["10:15","Power Electronics Bot Using Python","Hatem Elaydi, Adam Alhamarna, Fadi Adwan, Momen Shamlakh"]]}]},
+  {brk:"10:30 – 11:00 · استراحة"},
+  {t:"11:00 – 12:45",lbl:"جلستان متوازيتان",items:[
+   {n:7,name:"الاتصالات والمعلومات والأنظمة السيبرانية-الفيزيائية + المدن الذكية",en:"Communication, Information & Cyber-Physical Systems · Smart Cities, Smart Infrastructure & Urban Systems",hall:"P102",chair:"د. جودت أبو طه",time:"11:00 – 12:45",tags:["comp","elec"],papers:[
+    ["11:00","Secure Prompting: Using Large Language Models to Automate Cybersecurity Policy Generation and Threat Mitigation","Saja Al-Madhoun, Aiman Abusamra"],
+    ["11:15","Developing Mission-Critical Humanitarian Applications Under Stringent Security Requirements","Qutaiba Albluwi, Mohammad Rimawi"],
+    ["11:30","Multifractal Analysis and Machine Learning for Automated Multi-Class Electrocardiogram (ECG) Classification","Mosab AbuMoammar, Hakkoum Nour El Houda, Jawdat Abu Taha"],
+    ["11:45","MedChain: Enhancing Medicine Supply Chain Security, Traceability and Privacy through Blockchain and Zero-Knowledge Proofs","Mona Alsbakhi, Ahmed Alsaqqa, Majed Tabash, Aiman AbuSamra"],
+    ["12:00","Developing an Ensemble-Learning Framework for Detecting IoT Attacks in IoT Environments","Moody Alhanaya, AbedAlhakeem Issa, Khalil Al Shqeerat, Aiman Abusamra"],
+    ["12:15","Exploring the Future of Modern Technologies in Addressing the Grid's Weaknesses, Opportunities, and Challenges","Hasan Abumeteir"],
+    ["12:30","Development and Validation of a GIS-Based Framework for Smart Electricity Distribution Network Management: A Case Study of Gaza City, Palestine","Yousef Abou Azab, Alaeddinne Eljamassi"]]},
+   {n:8,name:"أنظمة التحكم وهندسة القوى",en:"Control Systems and Power Engineering",hall:"P103",chair:"أ.د. حاتم العايدي",time:"11:00 – 12:30",tags:["elec","mech"],papers:[
+    ["11:00","Design and Operation of an Integrated Commercial Electrical Generator System to Address the Severe Energy Crisis in the Gaza Strip – An Engineering and Economic Feasibility","Raed Al-Habibi, Hasan Abumeteir"],
+    ["11:15","Design and Evaluation of a Pneumatically Actuated Patient Turning Device for Pressure Ulcer Prevention","Saif Alaydi, Mohamed Manasra, Abdelaziz Elrantese"],
+    ["11:30","Adaptive Fuzzy Logic MPPT Control for Performance Enhancement in Floating Solar Photovoltaic Systems Under Dynamic Aquatic Conditions","Saif Alaydi, Basil Hamed"],
+    ["11:45","Intelligent Predictive Modeling and Environmental Performance Analysis of Floating Solar Photovoltaic Systems Using Fuzzy Logic Techniques","Saif Alaydi, Basil Hamed"],
+    ["12:00","A Fuzzy Logic-Based Predictive Maintenance and Reliability Framework for Floating Solar Photovoltaic Systems","Saif Alaydi, Basil Hamed"],
+    ["12:15","Adaptive Fuzzy-PID Path Tracking for a Four-Wheel-Steering Vehicle with Fuzzy Direct Yaw-Moment Stability Control","Sami Elaiwa, Basil Hamed"]]}]},
+  {t:"13:00 – 14:00",lbl:"الختام",items:[{main:1,name:"الجلسة الختامية للمؤتمر",en:"Conference Closing Ceremony",hall:"P201",tags:Object.keys(F),forTxt:"الكل"}]}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=it=>`<article class="card${it.main?" main":""}" data-tags="${it.tags.join(" ")}">
+ <div class="meta"><span class="hall">قاعة ${it.hall}</span>${it.n?`<span>الجلسة ${it.n}</span>`:""}${it.time?`<span dir="ltr">${it.time}</span>`:""}${it.papers?`<span>${it.papers.length} أوراق</span>`:""}</div>
+ <h3>${esc(it.name)}</h3><p class="en">${esc(it.en)}</p>
+ ${it.chair?`<div class="meta"><span>رئيس الجلسة: ${esc(it.chair)}</span></div>`:""}
+ <div class="for"><b>يناسب:</b> ${it.forTxt?esc(it.forTxt):`<span class="pills">${it.tags.map(t=>`<span class="pill">${F[t]}</span>`).join("")}</span>`}</div>
+ ${it.prog?`<details open><summary>فقرات الافتتاح</summary><ol class="prog">${it.prog.map(p=>`<li><span class="t">${p[0]}</span><span class="p">${esc(p[1])}</span></li>`).join("")}</ol></details>`:""}
+ ${it.papers?`<details open><summary>المحاضرات (الأبحاث) ومواعيدها</summary><ol>${it.papers.map(p=>`<li><span class="t">${p[0]}<em class="h">قاعة ${it.hall}</em></span><span class="p">${esc(p[1])}<i>${esc(p[2])}</i></span></li>`).join("")}</ol></details>`:""}
+</article>`;
+document.getElementById("days").innerHTML=days.map((d,i)=>`<section class="day${i?" off":""}" id="${i?"wed":"tue"}"><div class="dayhead"><h2>${d.d}</h2><span>${d.date} · ${d.slots.reduce((a,s)=>a+(s.items||[]).reduce((b,it)=>b+(it.papers?it.papers.length:0),0),0)} محاضرة بحثية</span></div>${d.slots.map(s=>s.brk?`<div class="brk">☕ ${esc(s.brk)}</div>`:`<div class="slot"><div class="time">${s.t}<small>${s.lbl}</small></div><div class="grid">${s.items.map(card).join("")}</div></div>`).join("")}</section>`).join("");
+const tabs=document.getElementById("tabs");
+const show=i=>{tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t.dataset.i==i));document.querySelectorAll(".day").forEach((d,j)=>d.classList.toggle("off",j!=i))};
+tabs.addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;show(+t.dataset.i);try{history.replaceState(null,"",t.dataset.i=="1"?"#wed":"#tue")}catch(_){}document.getElementById("days").scrollIntoView({block:"start"})});
+const fromHash=()=>{if(location.hash==="#wed")show(1);else if(location.hash==="#tue")show(0)};fromHash();addEventListener("hashchange",fromHash);
+const chips=document.getElementById("chips");
+const opts=[["all","الكل"],...Object.entries(F)];
+chips.insertAdjacentHTML("beforeend",opts.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join(""));
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
+ chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",k!=="all"&&!c.dataset.tags.split(" ").includes(k)));
+ document.querySelectorAll(".slot").forEach(s=>s.classList.toggle("hide",!s.querySelector(".card:not(.hide)")));
+});
+const summary=`📢 دعوة عامة: المؤتمر الدولي التاسع للهندسة المرنة ICRENG 2026 – كلية الهندسة، الجامعة الإسلامية بغزة
+📍 مبنى فلسطين
+
+🗓 الثلاثاء 8 ديسمبر
+• 9:00–11:20 الافتتاح (قاعة P201) – للجميع، وفيه 3 محاضرات رئيسية:
+  – 9:50 د. فرناندو موريو (جامعة بوينس آيرس)
+  – 10:20 أ.د. ديفيد محيسن (جامعة سنترال فلوريدا)
+  – 10:50 أ.د. أحمد أبو حنية (جامعة بيرزيت)
+• 11:30–13:00 جلسات متوازية:
+  – الجلسة 1 (P102): الإنشاءات والبنية التحتية المستدامة
+  – الجلسة 2 (P103): أنظمة التحكم وهندسة القوى
+  – الجلسة 3 (P104): التعافي بعد النزاعات والبيئة
+
+🗓 الأربعاء 9 ديسمبر
+• 9:00–10:30 جلسات متوازية:
+  – الجلسة 4 (P102): الأنظمة الذكية والتحول الرقمي
+  – الجلسة 5 (P103): الإنشاءات والبنية التحتية المستدامة
+  – الجلسة 6 (P104): التعافي بعد النزاعات + التحول الرقمي في التعليم الهندسي
+• 11:00–12:45 جلسات متوازية:
+  – الجلسة 7 (P102): الاتصالات والأمن السيبراني والمدن الذكية
+  – الجلسة 8 (P103): أنظمة التحكم وهندسة القوى (حتى 12:30)
+• 13:00–14:00 الختام (قاعة P201)
+
+✉️ ICRE26@iugaza.edu.ps · engconf.iugaza.edu.ps`;
+const btn=document.getElementById("copy");
+btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);btn.textContent="تم النسخ ✓"}catch(e){btn.textContent="ما زبط النسخ – انسخ يدوياً"}setTimeout(()=>btn.textContent="نسخ الملخص",2500)});
+}
+</script>
+</body>
+</html>
